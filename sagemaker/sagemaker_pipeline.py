@@ -85,7 +85,7 @@ def ensure_model_group():
 
 p_processing_instance = ParameterString(
     name="ProcessingInstanceType",
-    default_value="ml.m5.large"
+    default_value="ml.t3.medium"
 )
 p_training_instance = ParameterString(
     name="TrainingInstanceType",
