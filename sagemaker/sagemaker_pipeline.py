@@ -50,7 +50,8 @@ MODELS_BUCKET  = f"{PROJECT}-models-{STUDENT_NAME}-2026"
 PIPELINE_NAME  = f"{PROJECT}-training-pipeline"
 MODEL_GROUP    = f"{PROJECT}-model-group"
 
-session = sagemaker.Session(boto_session=boto3.Session(region_name=REGION))
+from sagemaker.workflow.pipeline_context import PipelineSession
+session = PipelineSession(boto_session=boto3.Session(region_name=REGION))
 
 logger.info(f"Account ID:   {ACCOUNT_ID}")
 logger.info(f"Role ARN:     {ROLE_ARN}")
