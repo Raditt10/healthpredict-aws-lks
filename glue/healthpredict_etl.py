@@ -74,7 +74,7 @@ def get_redshift_credentials(secret_arn: str) -> dict:
     Retrieve Redshift credentials from AWS Secrets Manager.
     AWS Academy: LabRole has secretsmanager:GetSecretValue permission.
     """
-    client = boto3.client('secretsmanager', region_name='us-east-1')
+    client = boto3.client('secretsmanager', region_name='us-west-2')
     response = client.get_secret_value(SecretId=secret_arn)
     return json.loads(response['SecretString'])
 
@@ -236,7 +236,7 @@ for col in numerical_features:
     )
 
 # Save normalization stats to S3 (used by Lambda for inference normalization)
-s3 = boto3.client('s3', region_name='us-east-1')
+s3 = boto3.client('s3', region_name='us-west-2')
 s3.put_object(
     Bucket=args['DEST_BUCKET'],
     Key='config/normalization_stats.json',
@@ -347,7 +347,7 @@ except Exception as e:
 logger.info("STEP 9b: Updating Glue Data Catalog statistics...")
 
 try:
-    glue_client = boto3.client('glue', region_name='us-east-1')
+    glue_client = boto3.client('glue', region_name='us-west-2')
     glue_client.update_table(
         DatabaseName=args['GLUE_DATABASE'],
         TableInput={
