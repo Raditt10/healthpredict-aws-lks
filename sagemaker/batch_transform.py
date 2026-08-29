@@ -60,6 +60,10 @@ def run_batch_transform():
             "ContentType":  "text/csv",
             "SplitType":    "Line",
         },
+        DataProcessing={
+            "InputFilter": "$[1:]",
+            "JoinSource": "None",
+        },
         TransformOutput={
             "S3OutputPath":  f"s3://{PRED_BUCKET}/batch/",
             "AssembleWith":  "Line",
