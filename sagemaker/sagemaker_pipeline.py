@@ -255,10 +255,7 @@ def build_pipeline():
     training_step   = build_training_step(processing_step)
     register_step   = build_register_step(training_step)
 
-    # Chain dependencies
-    training_step.add_depends_on([processing_step])
-    register_step.add_depends_on([training_step])
-
+    # Dependencies are implicitly resolved by Property references!
     pipeline = Pipeline(
         name=PIPELINE_NAME,
         parameters=[
