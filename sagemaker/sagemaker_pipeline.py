@@ -42,7 +42,7 @@ logger = logging.getLogger(__name__)
 STUDENT_NAME   = "radit"          # ← CHANGE THIS
 ACCOUNT_ID     = boto3.client('sts').get_caller_identity()['Account']
 REGION         = "us-west-2"
-RaROLE_ARN       = f"arn:aws:iam::{ACCOUNT_ID}:role/LabRole"
+ROLE_ARN       = f"arn:aws:iam::{ACCOUNT_ID}:role/LabRole"
 
 PROJECT        = "healthpredict"
 DATASET_BUCKET = f"{PROJECT}-dataset-{STUDENT_NAME}-2026"
